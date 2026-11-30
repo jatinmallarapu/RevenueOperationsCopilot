@@ -7,7 +7,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   contracts-and-warehouse:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
       PARCEL_RUNTIME: runtime
@@ -37,7 +37,7 @@ jobs:
             runtime/browser/
             /tmp/parcel.log
   compose-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - run: docker compose up --build -d --wait --wait-timeout 180
