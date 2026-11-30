@@ -68,7 +68,9 @@ def research(account: dict, pages: list[dict], store=None, provider="rules"):
             store.upsert_company(state["account"]["domain"], payload)
         return {"result": payload, "trace": [*state["trace"], "stage_local_crm"]}
 
-    graph = StateGraph(ResearchState)
+    graph: StateGraph[ResearchState, None, ResearchState, ResearchState] = StateGraph(
+        ResearchState, input_schema=ResearchState, output_schema=ResearchState
+    )
     for name, fn in (
         ("fetch_site", fetch),
         ("extract_signals", extract),

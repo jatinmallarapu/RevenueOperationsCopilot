@@ -32,8 +32,8 @@
       "fn": 6
     }
   },
-  "p50_latency_ms": 0.6817999528720975,
-  "p95_latency_ms": 1.1098000686615705,
+  "p50_latency_ms": 0.37020002491772175,
+  "p95_latency_ms": 0.5596999544650316,
   "provider_calls": 0,
   "cost_usd": 0,
   "research": {
@@ -57,13 +57,13 @@
     "src/gtm_copilot/models.py": "86e126c282b8ed7b5955d41fd1715490c79e927fba1209ad53e13b53a5708de4",
     "src/gtm_copilot/notes_to_crm/extract.py": "19ca06083d9688f601bc2e6ecaad60d7615ca3c9f8934672c5128b10d3bfe06f",
     "src/gtm_copilot/privacy.py": "5a2d601d54488d2dd9a1c4e270c2723e30420a787ec549ff25a95623957b18ad",
-    "src/gtm_copilot/research/agent.py": "007a264956e93d12a275d81f3f8788857bfb36f0bd0b7026d1f6ba5f0a083ebb",
+    "src/gtm_copilot/research/agent.py": "741090c9a18a48a2c56db9a718c6558c85f309bdaab51c45f31ab6743eb8a76a",
     "src/gtm_copilot/research/scoring.py": "de027447ac34c304b469af9349452345bb86d8168bc0f166a6c1700cbec0bafd",
     "src/gtm_copilot/seed.py": "d7b983f30ec4078bd03b8a0f76bfb3f6932c6b142bfa97181ca2fb849f139598",
     "src/gtm_copilot/service.py": "9e7bd15aa529c53c78baed334a807717978dfe76fbed7ca7f37655fb31f95363",
     "src/gtm_copilot/slack_bot/app.py": "219689117afd62f18ac55c27ead757b9dd16aed8958599fbee028b1a381349d9",
     "src/gtm_copilot/store.py": "b20d6785731c6e7c8be0469d97ad976200f08a49cd7799d82a36aa1afb7d5114",
-    "src/gtm_copilot/warehouse/build.py": "bb3bb5ea5600e7223661654080df78e6d234396266f7d1dabab1739d919386c9"
+    "src/gtm_copilot/warehouse/build.py": "9b315446c5b9fc35060c4ee723d526d6ae713792c1b156ebb9c70cbdcb4573cf"
   },
   "accounts_sha256": "0450f0a074b85670e274e3898451176d1e0e54496b8ee74834152c8b78814406"
 }

@@ -22,7 +22,13 @@ def build(runtime):
         ):
             source = str(ROOT / "data" / "demo" / file).replace("'", "''")
             c.execute(f"CREATE OR REPLACE TABLE {table} AS SELECT * FROM read_csv_auto('{source}')")
-    env = {**os.environ, "PARCEL_WAREHOUSE": str(path)}
+    env = {
+        **os.environ,
+        "PARCEL_WAREHOUSE": str(path),
+        # A wheel's installed project is read-only to the non-root container user.
+        "DBT_TARGET_PATH": str((runtime / "dbt-target").resolve()),
+        "DBT_LOG_PATH": str((runtime / "dbt-logs").resolve()),
+    }
     for command in ("run", "test"):
         subprocess.run(
             ["dbt", command, "--project-dir", str(PROJECT), "--profiles-dir", str(PROJECT)],
