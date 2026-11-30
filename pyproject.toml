@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parcel-revenue-copilot"
+version = "0.1.0"
+description = "Evidence-backed revenue operations with reviewable CRM changes"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3", "httpx>=0.28,<1", "duckdb>=1.2,<2", "dbt-duckdb>=1.9,<2", "langgraph>=0.3,<2", "beautifulsoup4>=4.13,<5", "slack-bolt>=1.23,<2", "openai>=1.68,<3", "python-dotenv>=1,<2", "pyyaml>=6,<7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1", "mypy>=1.15,<2", "types-PyYAML"]
+
+[project.scripts]
+parcel = "gtm_copilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gtm_copilot = ["dashboard/*", "llm/prompts/*", "warehouse/dbt_project/*.yml", "warehouse/dbt_project/models/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
