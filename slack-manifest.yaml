@@ -1,0 +1,20 @@
+display_information:
+  name: Parcel Review
+  description: Evidence-backed CRM proposals for a test workspace
+features:
+  bot_user:
+    display_name: Parcel Review
+  slash_commands:
+    - command: /account
+      description: Read a customer brief
+      should_escape: true
+    - command: /parcel-review
+      description: Post pending proposal review cards
+      should_escape: true
+oauth_config:
+  scopes:
+    bot: [commands, chat:write]
+settings:
+  interactivity:
+    is_enabled: true
+  socket_mode_enabled: true

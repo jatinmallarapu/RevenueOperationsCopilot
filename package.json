@@ -1,0 +1,6 @@
+{
+  "name": "parcel-browser-verification",
+  "private": true,
+  "scripts": {"test:browser": "node scripts/browser-check.mjs"},
+  "devDependencies": {"playwright": "1.58.2", "@axe-core/playwright": "4.11.1"}
+}

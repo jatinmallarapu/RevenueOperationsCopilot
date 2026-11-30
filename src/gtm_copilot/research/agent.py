@@ -21,14 +21,26 @@ class ResearchState(TypedDict, total=False):
     signals: list[dict]
     result: dict
     trace: list[str]
+    adjustment: int
+    model_metadata: dict
 
 
-def research(account: dict, pages: list[dict], store=None):
+def research(account: dict, pages: list[dict], store=None, provider="rules"):
     def fetch(state):
         # Pages are supplied by the bounded CLI fetcher or explicitly labeled demo fixtures.
         return {"trace": ["fetch_site"], "pages": pages}
 
     def extract(state):
+        if provider != "rules":
+            from gtm_copilot.llm.research import judge
+
+            signals, adjustment, metadata = judge(state["pages"], provider)
+            return {
+                "signals": signals,
+                "adjustment": adjustment,
+                "model_metadata": metadata,
+                "trace": [*state["trace"], "extract_signals"],
+            }
         signals = []
         for page in state["pages"]:
             for kind, pattern in KEYWORDS.items():
@@ -38,7 +50,13 @@ def research(account: dict, pages: list[dict], store=None):
         return {"signals": signals, "trace": [*state["trace"], "extract_signals"]}
 
     def grade(state):
-        return {"result": score(state["signals"]), "trace": [*state["trace"], "score"]}
+        return {
+            "result": {
+                **score(state["signals"], state.get("adjustment", 0)),
+                "model_metadata": state.get("model_metadata", {"provider": "rules"}),
+            },
+            "trace": [*state["trace"], "score"],
+        }
 
     def stage(state):
         payload = {
@@ -63,4 +81,5 @@ def research(account: dict, pages: list[dict], store=None):
     graph.add_edge("extract_signals", "score")
     graph.add_edge("score", "stage_local_crm")
     graph.add_edge("stage_local_crm", END)
-    return graph.compile().invoke({"account": account})
+    initial: ResearchState = {"account": account}
+    return graph.compile().invoke(initial)

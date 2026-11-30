@@ -70,6 +70,15 @@ class Store:
             deal = c.execute("SELECT * FROM deals WHERE id=?", (deal_id,)).fetchone()
             if not deal:
                 raise KeyError("deal not found")
+            current_fields = json.loads(deal["fields"])
+            extraction = Extraction(
+                facts={
+                    key: fact
+                    for key, fact in extraction.facts.items()
+                    if current_fields.get(key) != fact.value
+                },
+                confidence=extraction.confidence,
+            )
             fingerprint = hashlib.sha256(
                 json.dumps(
                     [deal_id, notes, extraction.model_dump(), deal["revision"]], sort_keys=True
@@ -164,6 +173,10 @@ class Store:
         with self.connect() as c:
             c.execute(
                 "INSERT OR IGNORE INTO tasks(key,account_id,kind) VALUES(?,?,?)", (key, account_id, kind)
+            )
+            payload = {"account_id": account_id, "kind": kind, "entity": "health_task"}
+            c.execute(
+                "INSERT OR IGNORE INTO outbox(key,payload) VALUES(?,?)", ("task:" + key, json.dumps(payload))
             )
         return key
 

@@ -130,3 +130,51 @@ class HubSpot:
         with store.connect() as c:
             c.execute("UPDATE outbox SET state='delivered',remote_id=? WHERE key=?", (note["id"], key))
         return {"state": "delivered", "remote_id": note["id"]}
+
+    def deliver_task(self, store, key, remote_company_id):
+        """Send one staged CSM task; explicit ID mapping avoids guessing a company by display name."""
+        self.verify_test_portal()
+        with store.connect() as c:
+            c.execute("BEGIN IMMEDIATE")
+            p = store.decode(c.execute("SELECT * FROM outbox WHERE key=?", (key,)).fetchone())
+            if p["payload"].get("entity") != "health_task":
+                raise ValueError("Not a staged health task")
+            if p["state"] == "delivered":
+                return p
+            if p["state"] != "pending":
+                raise AmbiguousWrite("Task delivery requires reconciliation")
+            c.execute("UPDATE outbox SET state='sending' WHERE key=?", (key,))
+        try:
+            labels = self.request("GET", "/crm/v4/associations/tasks/companies/labels", safe=True)
+            link = next(
+                label
+                for label in labels["results"]
+                if label.get("label") is None and label["category"] == "HUBSPOT_DEFINED"
+            )
+            task = self.request(
+                "POST",
+                "/crm/v3/objects/tasks",
+                payload={
+                    "properties": {
+                        "hs_timestamp": str(int(time.time() * 1000) + 172800000),
+                        "hs_task_subject": f"Parcel {p['payload']['kind']}: {p['payload']['account_id']}",
+                        "hs_task_status": "NOT_STARTED",
+                        "hs_task_body": f"Review customer-health evidence. Change marker: {key}",
+                    },
+                    "associations": [
+                        {
+                            "to": {"id": str(int(remote_company_id))},
+                            "types": [
+                                {"associationCategory": link["category"], "associationTypeId": link["typeId"]}
+                            ],
+                        }
+                    ],
+                },
+            )
+        except Exception:
+            with store.connect() as c:
+                c.execute("UPDATE outbox SET state='needs_reconciliation' WHERE key=?", (key,))
+            raise
+        with store.connect() as c:
+            c.execute("UPDATE outbox SET state='delivered',remote_id=? WHERE key=?", (task["id"], key))
+        return {"state": "delivered", "remote_id": task["id"]}

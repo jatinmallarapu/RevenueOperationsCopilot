@@ -1,0 +1,3 @@
+# Absolute proportions: 0.03 means three percentage points, not three percent relative.
+maximum_recall_drop: 0.03
+maximum_hallucination_rate: 0.02

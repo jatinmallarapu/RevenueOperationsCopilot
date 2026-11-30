@@ -11,4 +11,5 @@ models:
       - name: health_flag
         data_tests:
           - accepted_values:
-              values: [churn_risk, expansion, healthy, insufficient_data, renewal_overdue]
+              arguments:
+                values: [churn_risk, expansion, healthy, insufficient_data, renewal_overdue]

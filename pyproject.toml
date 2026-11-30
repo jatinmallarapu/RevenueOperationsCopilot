@@ -7,7 +7,7 @@ name = "parcel-revenue-copilot"
 version = "0.1.0"
 description = "Evidence-backed revenue operations with reviewable CRM changes"
 requires-python = ">=3.11"
-dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3", "httpx>=0.28,<1", "duckdb>=1.2,<2", "dbt-duckdb>=1.9,<2", "langgraph>=0.3,<2", "beautifulsoup4>=4.13,<5", "slack-bolt>=1.23,<2", "openai>=1.68,<3", "python-dotenv>=1,<2", "pyyaml>=6,<7"]
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3", "httpx>=0.28,<1", "duckdb>=1.2,<2", "dbt-core==1.10.15", "dbt-duckdb==1.9.6", "langgraph>=0.3,<2", "beautifulsoup4>=4.13,<5", "slack-bolt>=1.23,<2", "openai>=1.68,<3", "python-dotenv>=1,<2", "pyyaml>=6,<7"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1", "mypy>=1.15,<2", "types-PyYAML"]

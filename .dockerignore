@@ -1,0 +1,10 @@
+.env
+.git
+runtime
+**/__pycache__
+**/target
+**/logs
+.pytest_cache
+.mypy_cache
+.ruff_cache
+assets

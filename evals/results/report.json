@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "provider": "rules",
+  "cases": 40,
+  "origin": "compositional_synthetic_not_human_verified",
+  "overall": {
+    "precision": 1.0,
+    "recall": 0.9730941704035875,
+    "hallucination_rate": 0.0,
+    "evidence_validity": 1.0,
+    "tp": 217,
+    "fp": 0,
+    "fn": 6
+  },
+  "splits": {
+    "supported_patterns": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "hallucination_rate": 0.0,
+      "evidence_validity": 1.0,
+      "tp": 216,
+      "fp": 0,
+      "fn": 0
+    },
+    "challenge": {
+      "precision": 1.0,
+      "recall": 0.14285714285714285,
+      "hallucination_rate": 0.0,
+      "evidence_validity": 1.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 6
+    }
+  },
+  "p50_latency_ms": 0.6817999528720975,
+  "p95_latency_ms": 1.1098000686615705,
+  "provider_calls": 0,
+  "cost_usd": 0,
+  "research": {
+    "cases": 20,
+    "signal_set_accuracy": 1.0,
+    "citation_validity": 1.0
+  },
+  "dataset_sha256": "d2595432a14c787ac968d84b054466b74f4db236046dab4adf6a5a7ed2c16b23",
+  "human_time_saved": null,
+  "pipeline_created": null,
+  "code_sha256": {
+    "src/gtm_copilot/__init__.py": "47048a1d8237a16de995f424b6a374832f5042434b3ff5fc412a012b284a7d73",
+    "src/gtm_copilot/api.py": "41186a0689bfdd9129cf822bc568b845a22baabbd038ce58ee2ba12f6ff3fc4e",
+    "src/gtm_copilot/cli.py": "f8982fcf3a8e1a58bc02fc9e3ee61fabc27bd0632f8b40d6023773cdd08dbebf",
+    "src/gtm_copilot/config.py": "3b7ecba7f425099d19c1bbcb8bb777ab364381cb59f77c97fa715f0aae6cec0e",
+    "src/gtm_copilot/connectors/hubspot.py": "a40f585ca2d1b8836014c65298d050c7bfa2646ff74ff7f8c460280b2b93b92b",
+    "src/gtm_copilot/connectors/stripe_test.py": "8eb52f7e2781af2e223485c2c7264beb926dce54cec86d14c3a097a1caf8d070",
+    "src/gtm_copilot/connectors/web.py": "bcc8eef03f706ea9816b704744728ae40fb201e3a612d3aeb25a227cca3216a5",
+    "src/gtm_copilot/llm/client.py": "11f528429ba96ced58a37bfb1c3ffb7b082b9fe030e9d45cbb5ebf6da6baabe5",
+    "src/gtm_copilot/llm/research.py": "ef485cc005d6e01f9bd8425d07a9d3ce5aa47d15c5d8507ed427622b24495f19",
+    "src/gtm_copilot/models.py": "86e126c282b8ed7b5955d41fd1715490c79e927fba1209ad53e13b53a5708de4",
+    "src/gtm_copilot/notes_to_crm/extract.py": "19ca06083d9688f601bc2e6ecaad60d7615ca3c9f8934672c5128b10d3bfe06f",
+    "src/gtm_copilot/privacy.py": "5a2d601d54488d2dd9a1c4e270c2723e30420a787ec549ff25a95623957b18ad",
+    "src/gtm_copilot/research/agent.py": "007a264956e93d12a275d81f3f8788857bfb36f0bd0b7026d1f6ba5f0a083ebb",
+    "src/gtm_copilot/research/scoring.py": "de027447ac34c304b469af9349452345bb86d8168bc0f166a6c1700cbec0bafd",
+    "src/gtm_copilot/seed.py": "d7b983f30ec4078bd03b8a0f76bfb3f6932c6b142bfa97181ca2fb849f139598",
+    "src/gtm_copilot/service.py": "9e7bd15aa529c53c78baed334a807717978dfe76fbed7ca7f37655fb31f95363",
+    "src/gtm_copilot/slack_bot/app.py": "219689117afd62f18ac55c27ead757b9dd16aed8958599fbee028b1a381349d9",
+    "src/gtm_copilot/store.py": "b20d6785731c6e7c8be0469d97ad976200f08a49cd7799d82a36aa1afb7d5114",
+    "src/gtm_copilot/warehouse/build.py": "bb3bb5ea5600e7223661654080df78e6d234396266f7d1dabab1739d919386c9"
+  },
+  "accounts_sha256": "0450f0a074b85670e274e3898451176d1e0e54496b8ee74834152c8b78814406"
+}

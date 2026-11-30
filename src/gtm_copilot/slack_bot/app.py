@@ -67,10 +67,17 @@ def run():
             return
         r = rows[0]
         deals = [d for d in store.deals() if d["account_id"] == r["account_id"]]
+        with store.connect() as c:
+            company = c.execute("SELECT payload FROM companies WHERE domain=?", (r["domain"],)).fetchone()
+            last_touch = c.execute(
+                "SELECT max(a.created_at) FROM audit a JOIN proposals p ON p.id=a.proposal_id JOIN deals d ON d.id=p.deal_id WHERE d.account_id=?",
+                (r["account_id"],),
+            ).fetchone()[0]
+        fit = json.loads(company["payload"])["score"] if company else "not researched"
         respond(
             {
                 "response_type": "ephemeral",
-                "text": f"{r['name']} · {r['health_flag']} · MRR ${r['mrr']:,.0f} · {len(deals)} synthetic open deals. Demo data; no real pipeline impact.",
+                "text": f"{r['name']} · fit {fit}/100 · {r['health_flag']} · MRR ${r['mrr']:,.0f} · {len(deals)} synthetic open deals · last local activity {last_touch or 'none'}. Demo data; no real pipeline impact.",
             }
         )
 

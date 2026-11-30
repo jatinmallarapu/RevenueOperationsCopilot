@@ -1,0 +1,18 @@
+services:
+  parcel:
+    build: .
+    ports: ['127.0.0.1:8090:8090']
+    volumes: ['parcel-runtime:/app/runtime']
+    environment:
+      PARCEL_RUNTIME: /app/runtime
+      DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')"]
+      interval: 10s
+      timeout: 3s
+      start_period: 60s
+      retries: 6
+    security_opt: ['no-new-privileges:true']
+    cap_drop: ['ALL']
+volumes:
+  parcel-runtime:

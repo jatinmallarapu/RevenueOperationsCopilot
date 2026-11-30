@@ -1,0 +1,242 @@
+[
+  {
+    "id": "acct_01",
+    "signal_match": true,
+    "valid": 4,
+    "claims": 4,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_02",
+    "signal_match": true,
+    "valid": 1,
+    "claims": 1,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_03",
+    "signal_match": true,
+    "valid": 2,
+    "claims": 2,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_04",
+    "signal_match": true,
+    "valid": 1,
+    "claims": 1,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_05",
+    "signal_match": true,
+    "valid": 2,
+    "claims": 2,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_06",
+    "signal_match": true,
+    "valid": 2,
+    "claims": 2,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_07",
+    "signal_match": true,
+    "valid": 3,
+    "claims": 3,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_08",
+    "signal_match": true,
+    "valid": 0,
+    "claims": 0,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_09",
+    "signal_match": true,
+    "valid": 2,
+    "claims": 2,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_10",
+    "signal_match": true,
+    "valid": 2,
+    "claims": 2,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_11",
+    "signal_match": true,
+    "valid": 3,
+    "claims": 3,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_12",
+    "signal_match": true,
+    "valid": 0,
+    "claims": 0,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_13",
+    "signal_match": true,
+    "valid": 3,
+    "claims": 3,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_14",
+    "signal_match": true,
+    "valid": 1,
+    "claims": 1,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_15",
+    "signal_match": true,
+    "valid": 2,
+    "claims": 2,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_16",
+    "signal_match": true,
+    "valid": 2,
+    "claims": 2,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_17",
+    "signal_match": true,
+    "valid": 2,
+    "claims": 2,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_18",
+    "signal_match": true,
+    "valid": 1,
+    "claims": 1,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_19",
+    "signal_match": true,
+    "valid": 3,
+    "claims": 3,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  },
+  {
+    "id": "acct_20",
+    "signal_match": true,
+    "valid": 0,
+    "claims": 0,
+    "trace": [
+      "fetch_site",
+      "extract_signals",
+      "score",
+      "stage_local_crm"
+    ]
+  }
+]
