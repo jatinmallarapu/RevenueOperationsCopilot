@@ -40,10 +40,11 @@ for r in rows:
     assert (r["tp"], r["fp"], r["fn"]) == (tp, len(r["predicted"]) - tp, len(gold) - tp)
 assert metrics(rows) == report["overall"]
 assert (
-    hashlib.sha256((ROOT / "evals/datasets/notes.jsonl").read_bytes()).hexdigest() == report["dataset_sha256"]
+    hashlib.sha256((ROOT / "evals/datasets/notes.jsonl").read_text(encoding="utf-8").encode()).hexdigest()
+    == report["dataset_sha256"]
 )
 assert (
-    hashlib.sha256((ROOT / "evals/datasets/accounts.jsonl").read_bytes()).hexdigest()
+    hashlib.sha256((ROOT / "evals/datasets/accounts.jsonl").read_text(encoding="utf-8").encode()).hexdigest()
     == report["accounts_sha256"]
 )
 for name, digest in report["code_sha256"].items():

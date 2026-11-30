@@ -41,7 +41,7 @@
     "signal_set_accuracy": 1.0,
     "citation_validity": 1.0
   },
-  "dataset_sha256": "d2595432a14c787ac968d84b054466b74f4db236046dab4adf6a5a7ed2c16b23",
+  "dataset_sha256": "91f93bdb8b069fc2e893f5008a16bb9d426e9e0543799c1947eb9c79b34e68b9",
   "human_time_saved": null,
   "pipeline_created": null,
   "code_sha256": {
@@ -65,5 +65,6 @@
     "src/gtm_copilot/store.py": "9e1523ee407d06ec91f4aa0c2b719594889237935a6e912b58a2fb2d2cc2b006",
     "src/gtm_copilot/warehouse/build.py": "bb3bb5ea5600e7223661654080df78e6d234396266f7d1dabab1739d919386c9"
   },
-  "accounts_sha256": "0450f0a074b85670e274e3898451176d1e0e54496b8ee74834152c8b78814406"
+  "accounts_sha256": "fe93561e86f79165ac9f3e0b2c7913b0c23ed15ad8d7d856ef3252ad009fd7be",
+  "fingerprint_format": "UTF-8 text with LF line endings"
 }

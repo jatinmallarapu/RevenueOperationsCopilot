@@ -20,6 +20,8 @@ Local tasks have a unique `(account, signal type)` key; rerunning sync cannot du
 
 Every push/PR executes 40 synthetic notes, including ten challenge cases, and 20 synthetic research accounts. The rules regression gate blocks an absolute recall decrease over three percentage points, unsupported-field rate above 2%, or any invalid evidence quote. Dataset hashes must match the reviewed baseline; a changed corpus requires review, not silently accepting new numbers. The CI runs the extractor, not cached predictions.
 
+Input and source fingerprints normalize UTF-8 text to LF line endings. A Windows checkout and GitHub's source archive must produce the same content identity; the public archive is checked separately from the development tree.
+
 “Hallucination rate” in this small harness means emitted field/value pairs that do not exactly match gold. Paraphrases can be penalized; semantic judges and human calibration are future work. Two-model comparisons remain pending until a provider run is explicitly funded or a local model is available. API prices are not hard-coded: token counts are recorded and cost stays null without an explicit price basis.
 
 ## Deployment and access

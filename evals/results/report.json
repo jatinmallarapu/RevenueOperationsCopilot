@@ -32,8 +32,8 @@
       "fn": 6
     }
   },
-  "p50_latency_ms": 0.37020002491772175,
-  "p95_latency_ms": 0.5596999544650316,
+  "p50_latency_ms": 0.7999499794095755,
+  "p95_latency_ms": 1.0318999411538243,
   "provider_calls": 0,
   "cost_usd": 0,
   "research": {
@@ -41,7 +41,8 @@
     "signal_set_accuracy": 1.0,
     "citation_validity": 1.0
   },
-  "dataset_sha256": "d2595432a14c787ac968d84b054466b74f4db236046dab4adf6a5a7ed2c16b23",
+  "dataset_sha256": "91f93bdb8b069fc2e893f5008a16bb9d426e9e0543799c1947eb9c79b34e68b9",
+  "fingerprint_format": "UTF-8 text with LF line endings",
   "human_time_saved": null,
   "pipeline_created": null,
   "code_sha256": {
@@ -65,5 +66,5 @@
     "src/gtm_copilot/store.py": "b20d6785731c6e7c8be0469d97ad976200f08a49cd7799d82a36aa1afb7d5114",
     "src/gtm_copilot/warehouse/build.py": "9b315446c5b9fc35060c4ee723d526d6ae713792c1b156ebb9c70cbdcb4573cf"
   },
-  "accounts_sha256": "0450f0a074b85670e274e3898451176d1e0e54496b8ee74834152c8b78814406"
+  "accounts_sha256": "fe93561e86f79165ac9f3e0b2c7913b0c23ed15ad8d7d856ef3252ad009fd7be"
 }

@@ -100,7 +100,8 @@ def run(provider="rules", out=None):
             "signal_set_accuracy": sum(r["signal_match"] for r in source_rows) / len(source_rows),
             "citation_validity": sum(r["valid"] for r in source_rows) / sum(r["claims"] for r in source_rows),
         },
-        "dataset_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "dataset_sha256": hashlib.sha256(path.read_text(encoding="utf-8").encode()).hexdigest(),
+        "fingerprint_format": "UTF-8 text with LF line endings",
         "human_time_saved": None,
         "pipeline_created": None,
         "code_sha256": {
@@ -109,7 +110,9 @@ def run(provider="rules", out=None):
             ).hexdigest()
             for p in sorted((ROOT / "src/gtm_copilot").rglob("*.py"))
         },
-        "accounts_sha256": hashlib.sha256((ROOT / "evals/datasets/accounts.jsonl").read_bytes()).hexdigest(),
+        "accounts_sha256": hashlib.sha256(
+            (ROOT / "evals/datasets/accounts.jsonl").read_text(encoding="utf-8").encode()
+        ).hexdigest(),
     }
     dest = out or ROOT / "evals/results"
     dest.mkdir(parents=True, exist_ok=True)
