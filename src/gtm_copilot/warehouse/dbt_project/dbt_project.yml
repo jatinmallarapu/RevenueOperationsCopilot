@@ -1,0 +1,10 @@
+name: parcel
+version: '0.1.0'
+config-version: 2
+profile: parcel
+model-paths: [models]
+models:
+  parcel:
+    +materialized: table
+vars:
+  as_of: '2026-11-29'

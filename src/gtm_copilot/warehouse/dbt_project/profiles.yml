@@ -1,0 +1,7 @@
+parcel:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('PARCEL_WAREHOUSE', 'runtime/customer360.duckdb') }}"
+      threads: 1
